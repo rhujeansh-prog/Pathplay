@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+<title>Bunny Burrow Rush 🐰</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="app">
+
+    <header class="hud">
+      <div class="chip chip-score">
+        <span class="chip-label">Skor</span>
+        <span id="scoreVal">0</span>
+      </div>
+      <h1 class="title">Bunny Burrow Rush</h1>
+      <div class="chip chip-best">
+        <span class="chip-label">Rekor</span>
+        <span id="bestVal">0</span>
+      </div>
+    </header>
+
+    <main class="stage">
+      <canvas id="game" width="900" height="620"></canvas>
+
+      <!-- Start overlay -->
+      <section id="startScreen" class="overlay">
+        <div class="panel">
+          <h2>🐰 Bunny Burrow Rush</h2>
+          <p class="lede">Arahkan kelinci untuk menembakkan makanan dan cocokkan
+            3 makanan sejenis sebelum barisan mencapai liangnya! Hindari sampah
+            &amp; barang random yang menyusup di antara makanan — benda itu
+            tidak bisa dicocokkan dan hanya menghalangi jalanmu.</p>
+          <ul class="howto">
+            <li>🖱️ / 👆 Gerakkan mouse atau jari untuk membidik</li>
+            <li>🥕 Klik / tap / <kbd>Space</kbd> untuk menembak</li>
+            <li>✨ Cocokkan 3+ makanan sejenis beruntun untuk meledakkannya</li>
+            <li>🕳️ Jangan sampai antrean menyentuh liang di tengah</li>
+          </ul>
+          <button id="startBtn" class="btn btn-primary">Mulai Main</button>
+          <button id="showLeaderboardBtn" class="btn btn-ghost">Papan Skor</button>
+        </div>
+      </section>
+
+      <!-- Game over overlay -->
+      <section id="gameOverScreen" class="overlay hidden">
+        <div class="panel">
+          <h2>Liangnya kebanjiran! 🕳️</h2>
+          <p class="lede">Skor akhir kamu:</p>
+          <p class="finalScore" id="finalScoreVal">0</p>
+          <form id="saveScoreForm" class="saveform">
+            <label for="nameInput">Nama untuk papan skor</label>
+            <input id="nameInput" maxlength="14" placeholder="Kelinci Pemberani" autocomplete="off" />
+            <button type="submit" class="btn btn-primary">Simpan Skor</button>
+          </form>
+          <div class="over-actions">
+            <button id="retryBtn" class="btn btn-primary">Main Lagi</button>
+            <button id="toLeaderboardBtn" class="btn btn-ghost">Papan Skor</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Leaderboard overlay -->
+      <section id="leaderboardScreen" class="overlay hidden">
+        <div class="panel">
+          <h2>🏆 Papan Skor</h2>
+          <ol id="leaderboardList" class="leaderboard"></ol>
+          <p class="empty-note" id="emptyLbNote">Belum ada skor. Jadilah yang pertama!</p>
+          <div class="over-actions">
+            <button id="closeLeaderboardBtn" class="btn btn-primary">Tutup</button>
+            <button id="clearLeaderboardBtn" class="btn btn-ghost">Hapus Papan Skor</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pause hint -->
+      <div id="comboPopupLayer"></div>
+    </main>
+
+    <footer class="foot-hint">
+      Dibuat dengan HTML5 Canvas &amp; vanilla JavaScript — terinspirasi dari Zuma 🐌➡️🐰
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
